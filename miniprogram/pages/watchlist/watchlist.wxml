@@ -1,0 +1,25 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="loading-wrap"><text>加载中...</text></view>
+
+  <view wx:elif="{{items.length === 0}}" class="empty-state">
+    <text>暂无自选基金</text>
+    <button class="search-btn" bindtap="goSearch">去搜索添加</button>
+  </view>
+
+  <block wx:else>
+    <view class="card item" wx:for="{{items}}" wx:key="fund_code">
+      <view class="row" bindtap="goReport" data-code="{{item.fund_code}}">
+        <view class="info">
+          <text class="name">{{item.fund_name}}</text>
+          <text class="code">{{item.fund_code}}</text>
+          <text class="summary">{{item.summary}}</text>
+        </view>
+        <signal-badge decision="{{item.decision}}" />
+      </view>
+      <view class="actions">
+        <text class="date">{{item.updated_at}}</text>
+        <text class="remove" catchtap="removeItem" data-code="{{item.fund_code}}">删除</text>
+      </view>
+    </view>
+  </block>
+</view>

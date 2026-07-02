@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "我的自选",
+  "usingComponents": {
+    "signal-badge": "/components/signal-badge/signal-badge"
+  }
+}

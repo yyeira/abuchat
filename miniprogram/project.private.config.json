@@ -1,0 +1,7 @@
+{
+  "description": "本地开发配置，不提交敏感信息",
+  "projectname": "fund-strategy",
+  "setting": {
+    "urlCheck": false
+  }
+}

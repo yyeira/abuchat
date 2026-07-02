@@ -1,0 +1,74 @@
+.header-card .fund-name {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #0d47a1;
+}
+.header-card .fund-code {
+  font-size: 24rpx;
+  color: #8a94a6;
+}
+.decision-row {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  margin: 20rpx 0 8rpx;
+}
+.confidence {
+  font-size: 28rpx;
+  color: #546e7a;
+}
+.updated {
+  font-size: 22rpx;
+  color: #8a94a6;
+}
+.watch-btn {
+  margin-top: 20rpx;
+  background: #e3eaf2;
+  color: #0d47a1;
+  font-size: 26rpx;
+  border-radius: 12rpx;
+}
+.summary {
+  font-size: 28rpx;
+  line-height: 1.7;
+  color: #37474f;
+}
+.signal-item {
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #eef2f6;
+}
+.signal-item:last-child {
+  border-bottom: none;
+}
+.signal-head {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 8rpx;
+}
+.signal-name {
+  font-weight: 600;
+  flex: 1;
+}
+.signal-dir {
+  font-size: 24rpx;
+  font-weight: 600;
+}
+.signal-dir.BUY { color: #e53935; }
+.signal-dir.SELL { color: #43a047; }
+.signal-dir.NEUTRAL { color: #8a94a6; }
+.signal-weight {
+  font-size: 22rpx;
+  color: #8a94a6;
+}
+.signal-detail {
+  font-size: 24rpx;
+  color: #546e7a;
+  line-height: 1.5;
+}
+.retry-btn {
+  margin-top: 24rpx;
+  background: #0d47a1;
+  color: #fff;
+}

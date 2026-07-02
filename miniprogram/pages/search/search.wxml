@@ -1,0 +1,28 @@
+<view class="container">
+  <view class="search-bar card">
+    <input class="input" placeholder="输入基金代码或名称" value="{{query}}" bindinput="onInput" confirm-type="search" bindconfirm="onSearch" />
+    <button class="btn" bindtap="onSearch" loading="{{loading}}">搜索</button>
+  </view>
+
+  <view wx:if="{{history.length}}" class="card">
+    <view class="section-title">搜索历史</view>
+    <view class="tags">
+      <text class="tag" wx:for="{{history}}" wx:key="*this" bindtap="useHistory" data-q="{{item}}">{{item}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-wrap"><text>搜索中...</text></view>
+
+  <view class="card result-item" wx:for="{{results}}" wx:key="fund_code" bindtap="goReport" data-code="{{item.fund_code}}">
+    <view class="row">
+      <view>
+        <text class="name">{{item.fund_name}}</text>
+        <text class="meta">{{item.fund_code}} · {{item.fund_type || '开放式基金'}}</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+    <view wx:if="{{item.latest_nav}}" class="nav">最新净值 {{item.latest_nav}} ({{item.nav_date}})</view>
+  </view>
+
+  <view wx:if="{{!loading && query && results.length === 0}}" class="empty-state">未找到相关基金</view>
+</view>

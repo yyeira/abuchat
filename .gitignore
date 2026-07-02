@@ -1,0 +1,24 @@
+# OS
+.DS_Store
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+
+# Node
+node_modules/
+
+# Logs & temp
+*.log
+tmp/
+.ipynb_checkpoints/
+
+# WeChat miniprogram
+miniprogram/miniprogram_npm/

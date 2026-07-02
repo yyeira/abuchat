@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "搜索基金",
+  "usingComponents": {
+    "signal-badge": "/components/signal-badge/signal-badge"
+  }
+}

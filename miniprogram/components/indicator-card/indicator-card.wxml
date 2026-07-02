@@ -1,0 +1,26 @@
+<view class="grid">
+  <view class="item">
+    <text class="label">MA5</text>
+    <text class="value">{{indicators.ma5 || '--'}}</text>
+  </view>
+  <view class="item">
+    <text class="label">MA20</text>
+    <text class="value">{{indicators.ma20 || '--'}}</text>
+  </view>
+  <view class="item">
+    <text class="label">MA60</text>
+    <text class="value">{{indicators.ma60 || '--'}}</text>
+  </view>
+  <view class="item">
+    <text class="label">ATR%</text>
+    <text class="value">{{indicators.atr_pct != null ? indicators.atr_pct + '%' : '--'}}</text>
+  </view>
+  <view class="item">
+    <text class="label">60日回撤</text>
+    <text class="value">{{indicators.drawdown_60d != null ? indicators.drawdown_60d + '%' : '--'}}</text>
+  </view>
+  <view class="item">
+    <text class="label">趋势角度</text>
+    <text class="value">{{indicators.trend_deg != null ? indicators.trend_deg + '°' : '--'}}</text>
+  </view>
+</view>

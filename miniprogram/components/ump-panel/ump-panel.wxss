@@ -1,0 +1,18 @@
+.ump-panel {
+  background: #f8fafc;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+.status {
+  font-weight: 600;
+  margin-bottom: 12rpx;
+  font-size: 28rpx;
+}
+.status.pass { color: #2e7d32; }
+.status.blocked { color: #c62828; }
+.reason {
+  font-size: 26rpx;
+  color: #546e7a;
+  line-height: 1.6;
+  padding: 4rpx 0;
+}

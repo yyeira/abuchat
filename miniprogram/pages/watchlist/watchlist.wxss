@@ -1,0 +1,42 @@
+.item .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.item .name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+.item .code {
+  font-size: 22rpx;
+  color: #8a94a6;
+}
+.item .summary {
+  display: block;
+  font-size: 24rpx;
+  color: #546e7a;
+  margin-top: 8rpx;
+  line-height: 1.4;
+}
+.item .actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #eef2f6;
+}
+.item .date {
+  font-size: 22rpx;
+  color: #8a94a6;
+}
+.item .remove {
+  font-size: 24rpx;
+  color: #c62828;
+}
+.search-btn {
+  margin-top: 24rpx;
+  background: #0d47a1;
+  color: #fff;
+  width: 280rpx;
+}

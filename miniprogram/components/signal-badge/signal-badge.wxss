@@ -1,0 +1,16 @@
+.badge {
+  display: inline-block;
+  padding: 6rpx 20rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #fff;
+}
+.badge.large {
+  font-size: 32rpx;
+  padding: 10rpx 28rpx;
+}
+.buy { background: #e53935; }
+.sell { background: #43a047; }
+.hold { background: #1565c0; }
+.watch { background: #fb8c00; }

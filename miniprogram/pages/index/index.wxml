@@ -1,0 +1,47 @@
+<wxs src="../../utils/format.wxs" module="fmt" />
+<view class="container">
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{error}}" class="empty-state">
+    <text>{{error}}</text>
+    <button class="retry-btn" bindtap="loadFeed">重试</button>
+    <text class="hint">请确认已开通云开发并部署云函数 fundApi、云托管 fund-api；或切换 config/cloud.js 为 local 模式调试</text>
+  </view>
+
+  <block wx:else>
+    <view class="overview card">
+      <view class="section-title">市场概览</view>
+      <view class="stats">
+        <view class="stat buy"><text class="num">{{overview.buy_count || 0}}</text><text class="txt">看多</text></view>
+        <view class="stat sell"><text class="num">{{overview.sell_count || 0}}</text><text class="txt">看空</text></view>
+        <view class="stat hold"><text class="num">{{overview.hold_count || 0}}</text><text class="txt">持有</text></view>
+        <view class="stat watch"><text class="num">{{overview.watch_count || 0}}</text><text class="txt">观望</text></view>
+      </view>
+    </view>
+
+    <view class="section-title">热门基金信号</view>
+    <view class="card signal-card" wx:for="{{items}}" wx:key="fund_code" bindtap="goReport" data-code="{{item.fund_code}}">
+      <view class="row-top">
+        <view>
+          <text class="name">{{item.fund_name}}</text>
+          <text class="code">{{item.fund_code}}</text>
+        </view>
+        <signal-badge decision="{{item.decision}}" />
+      </view>
+      <text class="summary">{{item.summary}}</text>
+      <view class="row-bottom">
+        <text class="date">{{item.updated_at}}</text>
+        <view class="confidence">
+          <text>置信度 {{fmt.percent(item.confidence)}}%</text>
+          <view class="bar"><view class="fill" style="width: {{fmt.percent(item.confidence)}}%"></view></view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{items.length === 0}}" class="empty-state">暂无信号数据</view>
+
+    <button class="search-btn" bindtap="goSearch">搜索更多基金</button>
+  </block>
+</view>

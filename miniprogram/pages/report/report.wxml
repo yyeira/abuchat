@@ -1,0 +1,51 @@
+<wxs src="../../utils/format.wxs" module="fmt" />
+<view class="container">
+  <view wx:if="{{loading}}" class="loading-wrap"><text>生成研报中...</text></view>
+
+  <view wx:elif="{{error}}" class="empty-state">
+    <text>{{error}}</text>
+    <button class="retry-btn" bindtap="loadReport">重试</button>
+  </view>
+
+  <block wx:elif="{{report}}">
+    <view class="card header-card">
+      <text class="fund-name">{{report.fund_name}}</text>
+      <text class="fund-code">{{report.fund_code}} · {{report.fund_type || '开放式基金'}}</text>
+      <view class="decision-row">
+        <signal-badge decision="{{report.decision}}" size="large" />
+        <text class="confidence">置信度 {{fmt.percent(report.confidence)}}%</text>
+      </view>
+      <text class="updated">更新：{{report.updated_at}}</text>
+      <button class="watch-btn" bindtap="toggleWatchlist">{{inWatchlist ? '移出自选' : '+ 加入自选'}}</button>
+    </view>
+
+    <view class="card">
+      <view class="section-title">决策摘要</view>
+      <text class="summary">{{report.summary}}</text>
+    </view>
+
+    <view class="card">
+      <view class="section-title">多维度信号</view>
+      <view class="signal-item" wx:for="{{report.signals}}" wx:key="name">
+        <view class="signal-head">
+          <text class="signal-name">{{item.name}}</text>
+          <text class="signal-dir {{item.direction}}">{{directionLabel[item.direction] || item.direction}}</text>
+          <text class="signal-weight">{{fmt.weight(item.weight)}}%</text>
+        </view>
+        <text class="signal-detail">{{item.detail}}</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">UMP 风控裁判</view>
+      <ump-panel ump="{{report.ump}}" />
+    </view>
+
+    <view class="card">
+      <view class="section-title">关键指标</view>
+      <indicator-card indicators="{{report.indicators}}" />
+    </view>
+
+    <view class="disclaimer">{{report.disclaimer}}</view>
+  </block>
+</view>

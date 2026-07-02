@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "策略信号",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "signal-badge": "/components/signal-badge/signal-badge"
+  }
+}

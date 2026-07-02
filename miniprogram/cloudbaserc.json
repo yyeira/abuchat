@@ -1,0 +1,18 @@
+{
+  "envId": "",
+  "functionRoot": "cloudfunctions",
+  "functions": [
+    {
+      "name": "fundApi",
+      "timeout": 60,
+      "runtime": "Nodejs18.15",
+      "memorySize": 256,
+      "handler": "index.main"
+    }
+  ],
+  "cloudrun": {
+    "name": "fund-api",
+    "path": "../Dockerfile",
+    "port": 80
+  }
+}

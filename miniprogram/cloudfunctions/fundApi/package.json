@@ -1,0 +1,9 @@
+{
+  "name": "fundApi",
+  "version": "1.0.0",
+  "description": "基金策略 API 云函数网关，转发至云托管 fund-api 服务",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

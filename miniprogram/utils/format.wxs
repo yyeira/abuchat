@@ -1,0 +1,11 @@
+var format = {
+  percent: function(val) {
+    if (val === undefined || val === null) return '0';
+    return Math.round(val * 100).toString();
+  },
+  weight: function(val) {
+    if (val === undefined || val === null) return '0';
+    return Math.round(val * 100).toString();
+  }
+};
+module.exports = format;

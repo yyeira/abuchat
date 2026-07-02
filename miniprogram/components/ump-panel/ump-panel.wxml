@@ -1,0 +1,6 @@
+<view class="ump-panel">
+  <view class="status {{ump.blocked ? 'blocked' : 'pass'}}">
+    {{ump.blocked ? 'UMP 已拦截' : 'UMP 已放行'}}
+  </view>
+  <view class="reason" wx:for="{{ump.reasons}}" wx:key="*this">{{item}}</view>
+</view>

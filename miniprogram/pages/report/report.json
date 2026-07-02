@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "策略决策研报",
+  "usingComponents": {
+    "signal-badge": "/components/signal-badge/signal-badge",
+    "indicator-card": "/components/indicator-card/indicator-card",
+    "ump-panel": "/components/ump-panel/ump-panel"
+  }
+}
